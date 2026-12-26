@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Made while running. Flights, photos and reports show the inside of your home.
+.state/
+flights/
+photos/
+reports/
+models/
+
+# Yours alone: may hold the drone's Wi-Fi password
+autotello.toml
+.env
+.claude/settings.local.json

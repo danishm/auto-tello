@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoTello</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>AutoTello</h1>
+  <p id="link" class="link"></p>
+  <button id="connect" class="primary">Connect</button>
+</header>
+
+<p id="alert" class="alert" role="alert" hidden></p>
+
+<main>
+  <section class="stage" aria-label="Live video">
+    <canvas id="video" width="960" height="720"></canvas>
+    <p id="novideo" class="novideo">Not connected</p>
+    <p id="mode" class="mode"></p>
+    <p id="fps" class="fps"></p>
+    <p id="ahead" class="ahead"></p>
+  </section>
+
+  <aside>
+    <section class="actions" aria-label="Flight">
+      <button id="takeoff" disabled>Take off</button>
+      <button id="land" disabled>Land <kbd>L</kbd></button>
+      <button id="guard" class="switch" role="switch" aria-checked="false" disabled>Obstacle guard <kbd>G</kbd></button>
+      <button id="depth" class="switch" role="switch" aria-checked="false" disabled>Show near things</button>
+      <button id="photo" disabled>Photo <kbd>P</kbd></button>
+      <button id="emergency" class="danger" disabled>Cut motors</button>
+    </section>
+
+    <section class="tiles" aria-label="Telemetry">
+      <div class="tile wide">
+        <h2>Battery</h2>
+        <p class="value"><span id="battery">–</span><small>%</small> <em id="batterynote"></em></p>
+        <div class="meter"><i id="batterybar"></i></div>
+      </div>
+      <div class="tile wide">
+        <h2>Height, last minute</h2>
+        <p class="value"><span id="height">–</span><small>cm</small> <em id="heightat"></em></p>
+        <svg id="spark" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true">
+          <path id="sparkline" vector-effect="non-scaling-stroke"></path>
+          <line id="sparkcursor" y1="0" y2="48" vector-effect="non-scaling-stroke" hidden></line>
+        </svg>
+      </div>
+      <div class="tile"><h2>Speed</h2><p class="value"><span id="speed">–</span><small>m/s</small></p></div>
+      <div class="tile"><h2>Flight time</h2><p class="value"><span id="time">–</span></p></div>
+      <div class="tile">
+        <h2>Heading</h2>
+        <p class="value"><span id="yaw">–</span><small>°</small></p>
+        <svg class="dial" viewBox="-20 -20 40 40" aria-hidden="true">
+          <circle r="18"></circle><path id="needle" d="M0-14 6 8 0 4-6 8Z"></path>
+        </svg>
+      </div>
+      <div class="tile">
+        <h2>Tilt</h2>
+        <p class="value small"><span id="tilt">–</span></p>
+        <svg class="dial" viewBox="-20 -20 40 40" aria-hidden="true">
+          <circle r="18"></circle><path id="horizon" d="M-15 0H-5M5 0H15"></path><circle r="1.5" class="dot"></circle>
+        </svg>
+      </div>
+      <div class="tile"><h2>Temperature</h2><p class="value"><span id="temperature">–</span><small>°C</small> <em id="temperaturenote"></em></p></div>
+      <div class="tile"><h2>Wi-Fi signal</h2><p class="value"><span id="signal">–</span><small>%</small></p></div>
+    </section>
+
+    <section id="pad" class="pad" aria-label="Controller" hidden>
+      <h2 id="padname"></h2>
+      <div class="sticks">
+        <figure><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18"></circle><circle id="padleft" class="knob" r="5"></circle></svg><figcaption>climb, sink, turn</figcaption></figure>
+        <figure><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18"></circle><circle id="padright" class="knob" r="5"></circle></svg><figcaption>move</figcaption></figure>
+      </div>
+      <dl id="padbuttons"></dl>
+    </section>
+
+    <section id="keys" class="keys" aria-label="Keyboard controls">
+      <div><kbd data-key="KeyW">W</kbd><kbd data-key="KeyA">A</kbd><kbd data-key="KeyS">S</kbd><kbd data-key="KeyD">D</kbd> move</div>
+      <div><kbd data-key="ArrowUp">↑</kbd><kbd data-key="ArrowDown">↓</kbd> climb, sink</div>
+      <div><kbd data-key="ArrowLeft">←</kbd><kbd data-key="ArrowRight">→</kbd> turn</div>
+      <div><kbd data-key="ShiftLeft">Shift</kbd> faster</div>
+    </section>
+  </aside>
+
+  <section class="timeline" aria-label="Actions">
+    <h2>Actions</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Time</th><th>From</th><th>Action</th><th>Result</th><th class="num">Took</th></tr></thead>
+        <tbody id="log"></tbody>
+      </table>
+      <p id="nolog" class="empty">Nothing yet. Switch the drone on, then press Connect.</p>
+    </div>
+  </section>
+</main>
+<script src="app.js" type="module"></script>
+</body>
+</html>
